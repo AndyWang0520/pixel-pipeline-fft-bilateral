@@ -1,0 +1,15 @@
+steps:
+  - op: bilateral_filter
+    ksize: 9
+    sigma_s: 3.0
+    sigma_r: 30.0
+  - op: gaussian_blur
+    ksize: 11
+    sigma: 2.0
+    use_fft: true
+  - op: convolve
+    method: fft
+    kernel: sobel_x
+  - op: otsu_threshold
+  - op: save
+    path: "out_bilateral_fft.png"

@@ -1,0 +1,10 @@
+steps:
+  - op: to_grayscale
+  - op: gaussian_blur
+    ksize: 5
+    sigma: 1.2
+  - op: sobel
+    axis: "mag"
+  - op: otsu_threshold
+  - op: save
+    path: "out.png"
